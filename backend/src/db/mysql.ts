@@ -157,6 +157,7 @@ export async function initDatabase() {
     { code: 'K2', name: 'Afternoon Shift 2 (K2)', start: '14:30', end: '23:00', full: 8.0, half: 4.0, grace: 15, overnight: 0 },
     { code: 'K3', name: 'Night Shift 3 (K3)', start: '23:00', end: '07:30', full: 8.0, half: 4.0, grace: 15, overnight: 1 },
     { code: 'K6', name: 'Extended Night Shift (K6)', start: '18:00', end: '06:00', full: 11.0, half: 5.0, grace: 15, overnight: 1 },
+    { code: 'KT', name: 'Day Shift (KT)', start: '10:00', end: '19:00', full: 8.5, half: 4.0, grace: 15, overnight: 0 },
   ];
 
   for (const s of defaultShifts) {
