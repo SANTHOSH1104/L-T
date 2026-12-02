@@ -156,14 +156,16 @@ export const PayrollTimesheetTab: React.FC<PayrollTimesheetTabProps> = ({
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase font-semibold">
               <tr>
-                <th className="py-3 px-4 sticky left-0 bg-slate-50 z-20 shadow-xs border-r border-slate-200 min-w-[170px]">Employee</th>
-                <th className="py-3 px-3">Dept</th>
-                <th className="py-3 px-2 text-center text-slate-700" title="Month Standard Working Days (Excluding Sundays & Holidays)">Working day</th>
+                <th className="py-3 px-2 text-center text-slate-500">S.No</th>
+                <th className="py-3 px-3 text-left text-slate-700">Emp Code</th>
+                <th className="py-3 px-4 sticky left-0 bg-slate-50 z-20 shadow-xs border-r border-slate-200 min-w-[160px]">Employee Name</th>
+                <th className="py-3 px-3">Department</th>
+                <th className="py-3 px-2 text-center text-slate-700" title="Month Standard Working Days (Excluding Sundays)">Working day</th>
                 <th className="py-3 px-2 text-center text-emerald-700" title="Working Days Present (Regular Worked Days)">Present</th>
                 <th className="py-3 px-2 text-center text-purple-700" title="Total Accumulated OT Duties (Days)">OT</th>
+                <th className="py-3 px-2 text-center text-teal-700" title="Holiday Present (Eligible Paid Holidays)">Holiday</th>
                 <th className="py-3 px-2 text-center text-rose-600" title="Absent on Working Days">Absent</th>
                 <th className="py-3 px-2 text-center text-indigo-600">sunday/off</th>
-                <th className="py-3 px-2 text-center text-teal-700" title="Holiday Present (Eligible Paid Holidays)">Holiday</th>
                 <th className="py-3 px-2 text-center text-amber-600 font-bold bg-amber-50/40" title="Compensatory Off Days (Sunday + OT Adjusted for Absent)">compooff</th>
                 <th className="py-3 px-2 text-center text-emerald-800 font-bold bg-emerald-50/40" title="Final Effective Work Days (Present + Comp-Off)">total work paid</th>
                 <th className="py-3 px-2 text-center text-purple-900 font-bold bg-purple-50/50" title="Remaining OT Duties to be Paid">OT paid</th>
@@ -174,17 +176,18 @@ export const PayrollTimesheetTab: React.FC<PayrollTimesheetTabProps> = ({
             <tbody className="divide-y divide-slate-100">
               {filteredAndSorted.length === 0 ? (
                 <tr>
-                  <td colSpan={13} className="text-center py-8 text-slate-400">
+                  <td colSpan={15} className="text-center py-8 text-slate-400">
                     No employee summaries available.
                   </td>
                 </tr>
               ) : (
-                filteredAndSorted.map((s) => {
+                filteredAndSorted.map((s, idx) => {
                   return (
                     <tr key={s.empId} className="group hover:bg-slate-50 transition-colors">
-                      <td className="py-3 px-4 sticky left-0 bg-white group-hover:bg-slate-50 z-10 shadow-xs border-r border-slate-100 min-w-[170px]">
+                      <td className="py-3 px-2 text-center font-mono text-slate-500">{idx + 1}</td>
+                      <td className="py-3 px-3 font-mono text-slate-700">{s.empId}</td>
+                      <td className="py-3 px-4 sticky left-0 bg-white group-hover:bg-slate-50 z-10 shadow-xs border-r border-slate-100 min-w-[160px]">
                         <div className="font-bold text-slate-800">{s.empName}</div>
-                        <div className="text-[11px] text-slate-400 font-mono">{s.empId}</div>
                       </td>
                       <td className="py-3 px-3 text-slate-600">{s.department}</td>
                       <td className="py-3 px-2 text-center font-mono font-bold text-slate-700">{s.monthWorkingDays ?? s.totalDays}</td>
@@ -192,9 +195,9 @@ export const PayrollTimesheetTab: React.FC<PayrollTimesheetTabProps> = ({
                       <td className="py-3 px-2 text-center font-mono font-medium text-purple-700">
                         {s.totalOtDuties !== undefined ? `${s.totalOtDuties}` : '0'}
                       </td>
+                      <td className="py-3 px-2 text-center font-mono font-medium text-teal-700">{s.totalHolidays || 0}</td>
                       <td className="py-3 px-2 text-center font-mono font-semibold text-rose-600">{s.monthAbsentDays ?? s.absentDays ?? 0}</td>
                       <td className="py-3 px-2 text-center font-mono font-medium text-indigo-700">{s.totalSundays || 0}</td>
-                      <td className="py-3 px-2 text-center font-mono font-medium text-teal-700">{s.totalHolidays || 0}</td>
                       <td className="py-3 px-2 text-center font-mono font-bold text-amber-600 bg-amber-50/30">
                         {s.compOffDays && s.compOffDays > 0 ? (
                           <span className="inline-block px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px]">

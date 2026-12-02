@@ -241,9 +241,9 @@ export function exportPayrollSummaryToExcel(summaries: EmployeeSummary[], filena
     'Working day': s.monthWorkingDays ?? s.totalDays,
     'Present': s.actualPresentDays ?? s.totalOnDuty ?? s.presentDays,
     'OT': s.totalOtDuties ?? 0,
+    'Holiday': s.totalHolidays || 0,
     'Absent': s.monthAbsentDays ?? s.absentDays ?? 0,
     'sunday/off': s.totalSundays || 0,
-    'Holiday': s.totalHolidays || 0,
     'compooff': s.compOffDays ?? 0,
     'total work paid': s.finalWorkDays ?? (s.totalOnDuty ?? s.presentDays),
     'OT paid': s.paidOtDuties ?? (s.totalOtDuties ?? 0),
@@ -313,7 +313,7 @@ export function exportMasterReportToExcel(
     includePayroll?: boolean;
     includeDailyLogs?: boolean;
     includeOvertime?: boolean;
-  } = { includePayroll: true, includeDailyLogs: true, includeOvertime: true }
+  } = { includePayroll: true, includeDailyLogs: true, includeOvertime: false }
 ) {
   const workbook = XLSX.utils.book_new();
 
@@ -326,9 +326,9 @@ export function exportMasterReportToExcel(
       'Working day': s.monthWorkingDays ?? s.totalDays,
       'Present': s.actualPresentDays ?? s.totalOnDuty ?? s.presentDays,
       'OT': s.totalOtDuties ?? 0,
+      'Holiday': s.totalHolidays || 0,
       'Absent': s.monthAbsentDays ?? s.absentDays ?? 0,
       'sunday/off': s.totalSundays || 0,
-      'Holiday': s.totalHolidays || 0,
       'compooff': s.compOffDays ?? 0,
       'total work paid': s.finalWorkDays ?? (s.totalOnDuty ?? s.presentDays),
       'OT paid': s.paidOtDuties ?? (s.totalOtDuties ?? 0),
