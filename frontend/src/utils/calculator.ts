@@ -328,7 +328,9 @@ export function processAttendanceRecord(
         : (outMinutes >= shiftEndMin - graceMinutes));
 
     // 2. Worked duration matches full day (allowing for grace window or late arrival within shift, e.g. >= standardShiftMin - graceMinutes or >= fullDayHours - 0.5)
-    const workedFullDayDuration = workedMinutes >= (standardShiftMin - graceMinutes) || workedHours >= (fullDayHours - 0.5);
+    // User Rule: "kg matum 1hr ha change panaum" -> KG shift allows up to 1 hour early (7.5h - grace = 07:15+) for Full Day Present (PP)
+    const isKgOneHourAllowance = shiftRule.shiftCode === 'KG' && (workedMinutes >= (Math.round(7.5 * 60) - graceMinutes) || workedHours >= 7.5);
+    const workedFullDayDuration = workedMinutes >= (standardShiftMin - graceMinutes) || workedHours >= (fullDayHours - 0.5) || isKgOneHourAllowance;
     const workedHalfDayDuration = workedMinutes >= (Math.round(halfDayHours * 60) - graceMinutes) || workedHours >= (halfDayHours - 0.5) || workedMinutes >= 210;
 
     // User Rule: Direct night work past 11 PM (23:00) completing 7 hours qualifies as Full Present (1.0)
