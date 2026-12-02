@@ -718,7 +718,7 @@ export function generateEmployeeSummaries(
     // "27 varalana ot la erdhu aduthukom"
     const totalOt = summary.totalOtDuties || 0;
     const otUsedForWork = Number(Math.min(remainingShortfall, totalOt).toFixed(3));
-    summary.compOffDays = Number((sundayUsed + otUsedForWork).toFixed(3));
+    summary.compOffDays = otUsedForWork;
     summary.compOffOtDuties = otUsedForWork;
 
     // Uncovered absent days on working days (unpaid absent after Sunday and OT equalization):
