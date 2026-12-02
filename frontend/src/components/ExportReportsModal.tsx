@@ -188,9 +188,7 @@ export const ExportReportsModal: React.FC<ExportReportsModalProps> = ({
     const cleanComp = (config.companyName || 'TVS & CO').replace(/[^a-zA-Z0-9 &]/g, '_').trim();
 
     if (empScope === 'SINGLE') {
-      const emp = summaries.find(s => s.empId === selectedSingleEmpId);
-      const name = emp ? emp.empName.replace(/[^a-zA-Z0-9]/g, '_') : 'Employee';
-      filename = `${selectedSingleEmpId}_${name}_Attendance_${effectiveStartDate}_to_${effectiveEndDate}.xlsx`;
+      filename = `${selectedSingleEmpId}_Payroll_Report_${effectiveStartDate}_to_${effectiveEndDate}.xlsx`;
     } else if (empScope === 'DEPT') {
       const dept = selectedDept === 'ALL' ? 'AllDepartments' : selectedDept.replace(/[^a-zA-Z0-9]/g, '_');
       filename = `${cleanComp}_${dept}_Report_${effectiveStartDate}_to_${effectiveEndDate}.xlsx`;

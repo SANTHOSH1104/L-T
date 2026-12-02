@@ -253,9 +253,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
   const generatedFilename = useMemo(() => {
     const cleanComp = (config.companyName || 'TVS & CO').replace(/[^a-zA-Z0-9 &]/g, '_').trim();
     if (selectedEmpIds.length === 1) {
-      const emp = summaries.find(s => s.empId === selectedEmpIds[0]);
-      const cleanName = (emp?.empName || 'Employee').replace(/[^a-zA-Z0-9]/g, '_');
-      return `${selectedEmpIds[0]}_${cleanName}_Attendance_${startDate}_to_${endDate}.xlsx`;
+      return `${selectedEmpIds[0]}_Payroll_Report_${startDate}_to_${endDate}.xlsx`;
     }
     if (selectedEmpIds.length > 1) {
       return `${cleanComp}_Selected_${selectedEmpIds.length}_Employees_${startDate}_to_${endDate}.xlsx`;
@@ -303,8 +301,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
   // Instant Single Employee Export from Row Action
   const handleExportSingleEmployee = (emp: EmployeeSummary) => {
     const empRecords = dateFilteredRecords.filter(r => r.empId === emp.empId);
-    const cleanName = emp.empName.replace(/[^a-zA-Z0-9]/g, '_');
-    const filename = `${emp.empId}_${cleanName}_Attendance_${startDate}_to_${endDate}.xlsx`;
+    const filename = `${emp.empId}_Payroll_Report_${startDate}_to_${endDate}.xlsx`;
 
     exportMasterReportToExcel(
       empRecords,
