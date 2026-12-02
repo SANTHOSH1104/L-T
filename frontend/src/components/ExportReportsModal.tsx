@@ -223,7 +223,7 @@ export const ExportReportsModal: React.FC<ExportReportsModalProps> = ({
           filteredMatchingRecords,
           dynamicSummaries,
           previewStats.filename,
-          { includePayroll: true, includeDailyLogs: true, includeOvertime: true }
+          { includePayroll: true, includeDailyLogs: true, includeOvertime: false }
         );
       } else if (reportType === 'PAYROLL') {
         exportPayrollSummaryToExcel(dynamicSummaries, previewStats.filename);

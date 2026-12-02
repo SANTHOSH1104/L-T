@@ -313,7 +313,7 @@ export function exportMasterReportToExcel(
     includePayroll?: boolean;
     includeDailyLogs?: boolean;
     includeOvertime?: boolean;
-  } = { includePayroll: true, includeDailyLogs: true, includeOvertime: true }
+  } = { includePayroll: true, includeDailyLogs: true, includeOvertime: false }
 ) {
   const workbook = XLSX.utils.book_new();
 

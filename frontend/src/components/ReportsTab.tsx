@@ -280,7 +280,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
           targetRecordsForExport,
           targetEmployeesForExport,
           generatedFilename,
-          { includePayroll: true, includeDailyLogs: true, includeOvertime: true }
+          { includePayroll: true, includeDailyLogs: true, includeOvertime: false }
         );
       } else if (reportType === 'PAYROLL') {
         exportPayrollSummaryToExcel(targetEmployeesForExport, generatedFilename);
@@ -310,7 +310,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
       empRecords,
       [emp],
       filename,
-      { includePayroll: true, includeDailyLogs: true, includeOvertime: true }
+      { includePayroll: true, includeDailyLogs: true, includeOvertime: false }
     );
 
     setSuccessBanner(`Downloaded ${filename} for ${emp.empName}!`);
