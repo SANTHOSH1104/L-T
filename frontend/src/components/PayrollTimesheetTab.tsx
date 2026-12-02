@@ -164,7 +164,7 @@ export const PayrollTimesheetTab: React.FC<PayrollTimesheetTabProps> = ({
                 <th className="py-3 px-2 text-center text-rose-600" title="Absent on Working Days">Absent</th>
                 <th className="py-3 px-2 text-center text-indigo-600">sunday/off</th>
                 <th className="py-3 px-2 text-center text-teal-700" title="Holiday Present (Eligible Paid Holidays)">Holiday</th>
-                <th className="py-3 px-2 text-center text-amber-600 font-bold bg-amber-50/40" title="Compensatory Off Days Adjusted from OT">compooff</th>
+                <th className="py-3 px-2 text-center text-amber-600 font-bold bg-amber-50/40" title="Compensatory Off Days (Sunday + OT Adjusted for Absent)">compooff</th>
                 <th className="py-3 px-2 text-center text-emerald-800 font-bold bg-emerald-50/40" title="Final Effective Work Days (Present + Comp-Off)">total work paid</th>
                 <th className="py-3 px-2 text-center text-purple-900 font-bold bg-purple-50/50" title="Remaining OT Duties to be Paid">OT paid</th>
                 <th className="py-3 px-2 text-center text-teal-800 font-bold bg-teal-50/40" title="Surplus Sunday Comp-Off Carried Forward to Next Month">Comp-Off (Next Month)</th>
@@ -293,7 +293,7 @@ export const PayrollTimesheetTab: React.FC<PayrollTimesheetTabProps> = ({
                 {(selectedPayslipEmp.compOffDays ?? 0) > 0 && (
                   <div className="flex justify-between p-2.5 bg-amber-50/60 font-semibold text-amber-900">
                     <span className="flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-amber-500"></span> Compensatory Off (Covered from OT)
+                      <span className="w-2 h-2 rounded-full bg-amber-500"></span> Compensatory Off (Sunday + OT)
                     </span>
                     <span className="font-mono font-bold text-amber-800">+{selectedPayslipEmp.compOffDays} Day</span>
                   </div>
