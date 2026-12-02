@@ -52,7 +52,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <Building2 className="w-4 h-4" />
           </div>
           <span className="truncate max-w-[130px] sm:max-w-[200px] md:max-w-none">
-            {config.companyName || 'Enterprise HR'}
+            {config.companyName || 'TVS & CO'}
           </span>
         </div>
 

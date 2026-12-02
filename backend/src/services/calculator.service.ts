@@ -16,7 +16,7 @@ export const DEFAULT_SHIFT_CONFIG: ShiftConfig = {
   otThresholdHours: 8,
   graceMinutes: 15,
   otHourlyRate: 150,
-  companyName: 'Macha Enterprise Solutions',
+  companyName: 'TVS & CO',
   minOtQualifyHours: 2.0,
   shifts: DEFAULT_SHIFTS,
 };

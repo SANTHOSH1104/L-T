@@ -62,12 +62,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div className="p-5 border-b border-slate-800/80 flex items-center justify-between shrink-0">
         <div className="flex items-center space-x-3">
           <div className="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 via-blue-600 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 ring-1 ring-white/20">
-            <span className="font-extrabold text-lg tracking-wider">M</span>
+            <span className="font-extrabold text-lg tracking-wider">T</span>
             <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 border-2 border-slate-900 rounded-full animate-pulse"></span>
           </div>
           <div>
             <div className="flex items-center space-x-1.5">
-              <h1 className="font-bold text-white text-base leading-tight tracking-tight">PunchPulse HR</h1>
+              <h1 className="font-bold text-white text-base leading-tight tracking-tight">TVS & CO</h1>
               <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase tracking-wider">PRO</span>
             </div>
             <p className="text-[11px] text-amber-400 font-medium">Biometric & OT SaaS</p>
@@ -89,7 +89,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="flex items-center justify-between text-slate-400">
           <div className="flex items-center min-w-0 mr-2">
             <Building2 className="w-3.5 h-3.5 mr-1.5 text-indigo-400 shrink-0" />
-            <span className="truncate font-semibold text-slate-200">{config.companyName || 'PunchPulse HR'}</span>
+            <span className="truncate font-semibold text-slate-200">{config.companyName || 'TVS & CO'}</span>
           </div>
           <span className="shrink-0 inline-flex items-center px-1.5 py-0.2 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-semibold">
             Active

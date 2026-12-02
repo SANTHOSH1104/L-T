@@ -118,7 +118,7 @@ export async function initDatabase() {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `, [
       'default-policy',
-      'Macha Enterprise Solutions',
+      'TVS & CO',
       '09:00',
       '18:00',
       8.0,
@@ -128,6 +128,10 @@ export async function initDatabase() {
       150,
       new Date().toISOString()
     ]);
+  } else {
+    await runQuery(
+      `UPDATE shift_config SET companyName = 'TVS & CO' WHERE id = 'default-policy' AND (companyName = 'Macha Enterprise Solutions' OR companyName = 'TVC & CO')`
+    );
   }
 
   // Seed initial real attendance records into SQLite DB if empty

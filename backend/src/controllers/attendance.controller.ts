@@ -161,7 +161,7 @@ export const saveShiftPolicy = async (req: Request, res: Response): Promise<void
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     `, [
       'default-policy',
-      cfg.companyName || 'Macha Enterprise Solutions',
+      cfg.companyName || 'TVS & CO',
       cfg.shiftStart || '08:30',
       cfg.shiftEnd || '17:30',
       cfg.fullDayHours || 8.0,

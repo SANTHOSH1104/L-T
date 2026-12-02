@@ -185,7 +185,7 @@ export const ExportReportsModal: React.FC<ExportReportsModalProps> = ({
     const totalNetPayableDays = Number(dynamicSummaries.reduce((acc, s) => acc + s.netPayableDays, 0).toFixed(1));
 
     let filename = 'Attendance_Report.xlsx';
-    const cleanComp = (config.companyName || 'PunchPulse').replace(/[^a-zA-Z0-9]/g, '_');
+    const cleanComp = (config.companyName || 'TVS_CO').replace(/[^a-zA-Z0-9]/g, '_');
 
     if (empScope === 'SINGLE') {
       const emp = summaries.find(s => s.empId === selectedSingleEmpId);

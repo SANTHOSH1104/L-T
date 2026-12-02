@@ -137,7 +137,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              {config.companyName || 'PunchPulse HR'} Attendance Overview
+              {config.companyName || 'TVS & CO'} Attendance Overview
             </h2>
 
             <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">

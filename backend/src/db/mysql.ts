@@ -186,7 +186,7 @@ export async function initDatabase() {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     `, [
       'default-policy',
-      'Macha Enterprise Solutions',
+      'TVS & CO',
       '08:30',
       '17:30',
       8.0,
@@ -195,6 +195,10 @@ export async function initDatabase() {
       15,
       150
     ]);
+  } else {
+    await runQuery(
+      `UPDATE shift_config SET companyName = 'TVS & CO' WHERE id = 'default-policy' AND (companyName = 'Macha Enterprise Solutions' OR companyName = 'TVC & CO')`
+    );
   }
 
   // 6. Company Holidays & Leaves Table

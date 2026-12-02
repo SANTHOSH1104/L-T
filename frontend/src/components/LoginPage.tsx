@@ -44,9 +44,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
         {/* Brand Header */}
         <div className="text-center space-y-2">
           <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-indigo-500 via-blue-600 to-amber-500 flex items-center justify-center text-white shadow-xl shadow-indigo-500/25">
-            <span className="font-extrabold text-2xl">M</span>
+            <span className="font-extrabold text-2xl">T</span>
           </div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">PunchPulse HR SaaS</h1>
+          <h1 className="text-2xl font-bold text-white tracking-tight">TVS & CO</h1>
           <p className="text-xs text-amber-400 font-semibold tracking-wide uppercase flex items-center justify-center gap-1.5">
             <ShieldCheck className="w-4 h-4 text-amber-400" />
             <span>Admin-Only Portal</span>

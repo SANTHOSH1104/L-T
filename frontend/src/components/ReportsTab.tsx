@@ -251,7 +251,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
 
   // Generated File Name Preview
   const generatedFilename = useMemo(() => {
-    const cleanComp = (config.companyName || 'PunchPulse').replace(/[^a-zA-Z0-9]/g, '_');
+    const cleanComp = (config.companyName || 'TVS_CO').replace(/[^a-zA-Z0-9]/g, '_');
     if (selectedEmpIds.length === 1) {
       const emp = summaries.find(s => s.empId === selectedEmpIds[0]);
       const cleanName = (emp?.empName || 'Employee').replace(/[^a-zA-Z0-9]/g, '_');
