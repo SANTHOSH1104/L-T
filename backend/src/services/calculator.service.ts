@@ -463,6 +463,8 @@ export function calculateRecord(
   } else if (status === 'PRESENT') {
     if (shiftRule.shiftCode === 'K6' && lateComeDurationMinutes > 0) {
       standardWorkMin = Math.max(0, standardShiftMin - lateComeDurationMinutes);
+    } else if (shiftRule.shiftCode === 'KG' && workedMinutes < (standardShiftMin - graceMinutes)) {
+      standardWorkMin = workedMinutes;
     }
   } else if (status === 'HALF_DAY') {
     if (shiftRule.shiftCode === 'K6') {
