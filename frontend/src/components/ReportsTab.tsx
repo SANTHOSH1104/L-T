@@ -251,7 +251,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
 
   // Generated File Name Preview
   const generatedFilename = useMemo(() => {
-    const cleanComp = (config.companyName || 'TVS_CO').replace(/[^a-zA-Z0-9]/g, '_');
+    const cleanComp = (config.companyName || 'TVS & CO').replace(/[^a-zA-Z0-9 &]/g, '_').trim();
     if (selectedEmpIds.length === 1) {
       const emp = summaries.find(s => s.empId === selectedEmpIds[0]);
       const cleanName = (emp?.empName || 'Employee').replace(/[^a-zA-Z0-9]/g, '_');
@@ -263,7 +263,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
     if (selectedDept !== 'ALL') {
       return `${cleanComp}_${selectedDept}_Report_${startDate}_to_${endDate}.xlsx`;
     }
-    return `${cleanComp}_Master_Payroll_Report_${startDate}_to_${endDate}.xlsx`;
+    return `${cleanComp}_Payroll_Report_${startDate}_to_${endDate}.xlsx`;
   }, [config.companyName, selectedEmpIds, summaries, selectedDept, startDate, endDate]);
 
   // Master Export Action

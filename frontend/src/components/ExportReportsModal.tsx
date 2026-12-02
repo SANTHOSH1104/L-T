@@ -185,7 +185,7 @@ export const ExportReportsModal: React.FC<ExportReportsModalProps> = ({
     const totalNetPayableDays = Number(dynamicSummaries.reduce((acc, s) => acc + s.netPayableDays, 0).toFixed(1));
 
     let filename = 'Attendance_Report.xlsx';
-    const cleanComp = (config.companyName || 'TVS_CO').replace(/[^a-zA-Z0-9]/g, '_');
+    const cleanComp = (config.companyName || 'TVS & CO').replace(/[^a-zA-Z0-9 &]/g, '_').trim();
 
     if (empScope === 'SINGLE') {
       const emp = summaries.find(s => s.empId === selectedSingleEmpId);
@@ -197,7 +197,7 @@ export const ExportReportsModal: React.FC<ExportReportsModalProps> = ({
     } else if (empScope === 'MULTIPLE') {
       filename = `${cleanComp}_Selected_${selectedEmpIds.length}_Staff_${effectiveStartDate}_to_${effectiveEndDate}.xlsx`;
     } else {
-      filename = `${cleanComp}_Company_Master_${effectiveStartDate}_to_${effectiveEndDate}.xlsx`;
+      filename = `${cleanComp}_Payroll_Report_${effectiveStartDate}_to_${effectiveEndDate}.xlsx`;
     }
 
     return {
