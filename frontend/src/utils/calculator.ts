@@ -324,7 +324,7 @@ export function processAttendanceRecord(
     // 1. Employee completed the shift within permitted grace (e.g. 08:31 to 17:00 when shift is 08:30 to 17:00)
     const completedShiftWithGrace = (inMinutes <= shiftStartMin + graceMinutes) && 
       (shiftRule.isOvernight 
-        ? (outMinutes >= shiftEndMin || (outMinutes < shiftStartMin && outMinutes >= shiftEndMin - graceMinutes))
+        ? (outMinutes < shiftStartMin && outMinutes >= shiftEndMin - graceMinutes)
         : (outMinutes >= shiftEndMin - graceMinutes));
 
     // 2. Worked duration matches full day (allowing for grace window or late arrival within shift, e.g. >= standardShiftMin - graceMinutes or >= fullDayHours - 0.5)
