@@ -12,11 +12,12 @@ import {
   X,
   Sparkles,
   ShieldCheck,
-  Download
+  Download,
+  FileSpreadsheet
 } from 'lucide-react';
 import { ShiftConfig } from '../types/attendance';
 
-export type TabType = 'overview' | 'upload' | 'logs' | 'payroll' | 'overtime' | 'holidays' | 'settings' | 'reports';
+export type TabType = 'overview' | 'upload' | 'direct' | 'logs' | 'payroll' | 'overtime' | 'holidays' | 'settings' | 'reports';
 
 interface SidebarProps {
   currentTab: TabType;
@@ -38,6 +39,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const menuItems: { id: TabType; label: string; icon: React.ReactNode; badge?: string }[] = [
     { id: 'overview', label: 'Overview', icon: <LayoutDashboard className="w-4 h-4" /> },
     { id: 'upload', label: 'Upload & Process', icon: <UploadCloud className="w-4 h-4" /> },
+    { id: 'direct', label: 'Direct Sheet', icon: <FileSpreadsheet className="w-4 h-4" />, badge: 'NEW' },
     { 
       id: 'logs', 
       label: 'Daily Logs', 

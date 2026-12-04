@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { LoginPage } from './components/LoginPage';
 import { OverviewTab } from './components/OverviewTab';
 import { UploadTab } from './components/UploadTab';
+import { DirectSheetTab } from './components/DirectSheetTab';
 import { DailyLogsTab } from './components/DailyLogsTab';
 import { PayrollTimesheetTab } from './components/PayrollTimesheetTab';
 import { OvertimeAnalyticsTab } from './components/OvertimeAnalyticsTab';
@@ -161,6 +162,10 @@ export function App() {
                   onDataProcessed={handleDataProcessed}
                   onNavigateToLogs={() => setCurrentTab('logs')}
                 />
+              )}
+
+              {currentTab === 'direct' && (
+                <DirectSheetTab config={config} />
               )}
 
               {currentTab === 'logs' && (
